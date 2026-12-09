@@ -94,7 +94,7 @@ November 2016 – January 2021
 
 - **Product:** React, Next.js (App Router), TypeScript, Tailwind CSS, Zod, TanStack Query / SWR, tRPC, react-hook-form
 - **Design:** Product and UI design, prototyping in Claude Artifacts, Figma (basic), design systems (shadcn/ui, Ant Design, Material UI), responsive and mobile layouts, print and PDF layout, motion, accessibility
-- **Backend:** Node.js, Prisma / Drizzle, GraphQL / Apollo, Trigger.dev, Upstash, Resend, Vercel, Sentry
+- **Backend:** Node.js, Hono, Cloudflare Workers, Prisma / Drizzle, GraphQL / Apollo, Trigger.dev, Upstash, Resend, Vercel, Sentry
 - **AI tooling:** Claude Code, Cursor, OpenCode, custom agent skills and project instructions, MCP servers
 - **Quality:** Vitest, Jest, React Testing Library, Playwright, Cypress, visual regression, GitHub Actions
 

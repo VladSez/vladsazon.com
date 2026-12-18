@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { NAV_ITEMS } from "./navigation";
@@ -25,10 +26,11 @@ export function Sidebar() {
             className="transition-all hover:brightness-95"
             aria-current={pathname === "/" ? "page" : undefined}
           >
-            <img
+            <Image
               alt="Portrait of Vlad Sazonau wearing glasses and a light shirt, outdoors in front of a sunlit glass building."
-              height={48}
-              width={48}
+              height={56}
+              width={56}
+              loading="eager"
               fetchPriority="high"
               className="size-14 rounded-full object-cover ring-1 ring-gray-200 dark:ring-gray-800 shadow-sm hover:shadow-md transition-shadow duration-200"
               src={AVATAR_URL}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
   AnimatePresence,
@@ -66,6 +67,15 @@ function getContentMotion(delay: number, skipAnimation: boolean) {
       transition: { ...lightboxTransition, delay },
     },
   };
+}
+
+/** Thumbnails in the first rows of the grid, loaded right away. */
+const THUMBNAILS_ABOVE_FOLD = 6;
+
+/** Whether a carousel slide is the active one or directly beside it (looping). */
+function isNearIndex(index: number, activeIndex: number, length: number) {
+  const distance = Math.abs(index - activeIndex);
+  return Math.min(distance, length - distance) <= 1;
 }
 
 /**
@@ -218,11 +228,18 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
             )}
             aria-label={`Open ${photo.location} photo from ${photo.date}`}
           >
-            <img
+            <Image
               src={photo.src}
               alt={photo.alt}
               width={photo.width}
               height={photo.height}
+              sizes={
+                isCompact
+                  ? "(min-width: 1024px) 220px, 34vw"
+                  : "(min-width: 1024px) 220px, 100vw"
+              }
+              loading={index < THUMBNAILS_ABOVE_FOLD ? "eager" : "lazy"}
+              fetchPriority={index < THUMBNAILS_ABOVE_FOLD ? "high" : "auto"}
               className="bg-border h-full w-full object-cover"
             />
           </button>
@@ -284,18 +301,24 @@ export function PhotoGallery({ photos }: PhotoGalleryProps) {
                       className="h-full w-full"
                     >
                       <CarouselContent className="-ml-0 h-full">
-                        {photos.map((photo) => (
+                        {photos.map((photo, index) => (
                           <CarouselItem
                             key={photo.src}
                             className="pl-0 basis-full h-full"
                           >
-                            <img
+                            <Image
                               src={photo.src}
                               alt={photo.alt}
                               width={photo.width}
                               height={photo.height}
+                              sizes="(min-width: 1024px) 896px, 100vw"
                               className="size-full object-contain outline-1 -outline-offset-1 outline-white/10"
-                              loading="eager"
+                              // Load the open photo and its neighbours; the rest wait until reached.
+                              loading={
+                                isNearIndex(index, activeIndex, photos.length)
+                                  ? "eager"
+                                  : "lazy"
+                              }
                               draggable={false}
                             />
                           </CarouselItem>

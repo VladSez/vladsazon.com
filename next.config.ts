@@ -2,7 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["monotone-rotunda-parish.ngrok-free.dev"],
-  /* config options here */
+  images: {
+    // Resize remote images on ImageKit's CDN rather than the Next.js server.
+    loader: "custom",
+    loaderFile: "./lib/imagekit-loader.ts",
+  },
   async redirects() {
     return [
       {

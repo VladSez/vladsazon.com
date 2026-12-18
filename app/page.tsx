@@ -4,6 +4,7 @@ import { Copyright } from "@/components/ui/copyright";
 import { AVATAR_URL, SOCIAL_LINKS } from "@/lib/config";
 import { homeJsonLd } from "@/lib/json-ld";
 import type { Transition } from "motion/react";
+import Image from "next/image";
 import Link from "next/link";
 
 const blockEnterSpring = (delay: number): Transition => ({
@@ -29,14 +30,13 @@ export default function AboutPage() {
         transition={blockEnterSpring(0.06)}
         className="mb-5 sm:mb-7 flex justify-start lg:hidden"
       >
-        <img
+        <Image
           src={AVATAR_URL}
           alt="Portrait of Vlad Sazonau wearing glasses and a light shirt, outdoors in front of a sunlit glass building."
           width={128}
           height={128}
-          loading="lazy"
+          loading="eager"
           fetchPriority="high"
-          decoding="async"
           className="size-32 rounded-full object-cover outline-1 -outline-offset-1 outline-black/10 dark:outline-white/10"
         />
       </AnimatedDiv>
